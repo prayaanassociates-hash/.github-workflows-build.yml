@@ -195,9 +195,11 @@ f.earningsGrowth?.let {
             s--
             bits.add("earnings shrinking ${"%.0f".format(it * 100)}%")
         }
+        else -> {
+            // no action
+        }
     }
 }
-
     f.debtToEquity?.let {
         if (it > 200) {
             s--
