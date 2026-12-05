@@ -185,16 +185,18 @@ fun fundReason(f: Fundamentals?): Reason? {
 
     var s = 0
     val bits = ArrayList<String>()
-
-    f.earningsGrowth?.let {
-        if (it > 0.10) {
+f.earningsGrowth?.let {
+    when {
+        it > 0.10 -> {
             s++
             bits.add("earnings growth ${"%.0f".format(it * 100)}%")
-        } else if (it < 0) {
+        }
+        it < 0 -> {
             s--
             bits.add("earnings shrinking ${"%.0f".format(it * 100)}%")
         }
     }
+}
 
     f.debtToEquity?.let {
         if (it > 200) {
