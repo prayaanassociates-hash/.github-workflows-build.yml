@@ -182,24 +182,41 @@ fun marketReason(idx: List<Candle>?): Reason? {
 
 fun fundReason(f: Fundamentals?): Reason? {
     if (f == null || (f.pe == null && f.earningsGrowth == null && f.debtToEquity == null)) return null
-    var s = 0; val bits = ArrayList<String>()
-   f.earningsGrowth?.let {
-    if (it > 0.10) {
-        s++
-        bits.add("earnings growth ${"%.0f".format(it * 100)}%")
-    } else if (it < 0) {
-        s--
-        bits.add("earnings shrinking ${"%.0f".format(it * 100)}%")
-    } else {
-        // no action
+
+    var s = 0
+    val bits = ArrayList<String>()
+
+    f.earningsGrowth?.let {
+        if (it > 0.10) {
+            s++
+            bits.add("earnings growth ${"%.0f".format(it * 100)}%")
+        } else if (it < 0) {
+            s--
+            bits.add("earnings shrinking ${"%.0f".format(it * 100)}%")
+        }
     }
-}
+
+    f.debtToEquity?.let {
+        if (it > 200) {
+            s--
+            bits.add("high debt (D/E ${"%.0f".format(it)})")
+        }
     }
-    f.debtToEquity?.let { if (it > 200) { s--; bits.add("high debt (D/E ${"%.0f".format(it)})") } }
+
     f.pe?.let {
-        if (it > 50) { s--; bits.add("expensive (P/E ${"%.0f".format(it)})") } else bits.add("P/E ${"%.0f".format(it)}")
+        if (it > 50) {
+            s--
+            bits.add("expensive (P/E ${"%.0f".format(it)})")
+        } else {
+            bits.add("P/E ${"%.0f".format(it)}")
+        }
     }
-    return Reason("Fundamentals", s.coerceIn(-1, 1), if (bits.isEmpty()) "no strong signal" else bits.joinToString(", "))
+
+    return Reason(
+        "Fundamentals",
+        s.coerceIn(-1, 1),
+        if (bits.isEmpty()) "no strong signal" else bits.joinToString(", ")
+    )
 }
 
 private val POS = setOf("beat", "beats", "surge", "surges", "jump", "jumps", "rally", "rallies", "upgrade", "upgrades",
