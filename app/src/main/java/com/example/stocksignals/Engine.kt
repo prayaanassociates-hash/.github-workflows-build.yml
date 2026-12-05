@@ -183,9 +183,17 @@ fun marketReason(idx: List<Candle>?): Reason? {
 fun fundReason(f: Fundamentals?): Reason? {
     if (f == null || (f.pe == null && f.earningsGrowth == null && f.debtToEquity == null)) return null
     var s = 0; val bits = ArrayList<String>()
-    f.earningsGrowth?.let {
-        if (it > 0.10) { s++; bits.add("earnings growth ${"%.0f".format(it * 100)}%") }
-        else if (it < 0) { s--; bits.add("earnings shrinking ${"%.0f".format(it * 100)}%") }
+   f.earningsGrowth?.let {
+    if (it > 0.10) {
+        s++
+        bits.add("earnings growth ${"%.0f".format(it * 100)}%")
+    } else if (it < 0) {
+        s--
+        bits.add("earnings shrinking ${"%.0f".format(it * 100)}%")
+    } else {
+        // no action
+    }
+}
     }
     f.debtToEquity?.let { if (it > 200) { s--; bits.add("high debt (D/E ${"%.0f".format(it)})") } }
     f.pe?.let {
